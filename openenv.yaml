@@ -1,0 +1,40 @@
+id: SupportDeskEnv-v0
+name: SupportDeskEnv
+version: "0.1.0"
+description: >
+  SupportDeskEnv is a customer-support reasoning environment with deterministic
+  easy, medium, and hard ticket scenarios for response-quality evaluation.
+license: mit
+
+environment:
+  observation_space:
+    type: text
+    shape: [3]
+    description:
+      - ticket: support request text
+      - history: prior conversation turns
+      - metadata: structured task context
+  action_space:
+    type: text
+    shape: [1]
+    description: single agent response message
+  reward_components:
+    - keyword_match_score
+    - partial_match_score
+    - repetition_penalty
+    - improvement_bonus
+    - short_response_penalty
+  reward_description: >
+    Reward is normalized to [0.0, 1.0], based on expected keyword coverage,
+    partial matches, short-response penalties, and per-step adjustments.
+  termination_conditions:
+    - max_steps reached
+    - score threshold reached
+
+tasks:
+  - easy
+  - medium
+  - hard
+
+entry_point: env.environment:SupportDeskEnv
+python_version: "3.10"
